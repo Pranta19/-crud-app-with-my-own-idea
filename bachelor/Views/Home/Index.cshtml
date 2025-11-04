@@ -1,0 +1,39 @@
+﻿@using Bachelor.Models
+@{
+    ViewData["Title"] = "Home Page";
+    var user = ViewData["User"] as UserLogin;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>
+        Learn about
+        <a href="https://learn.microsoft.com/aspnet/core">
+            building Web apps with ASP.NET Core
+        </a>.
+    </p>
+</div>
+
+@if (user != null)
+{
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Username</th>
+                <th scope="col">Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>@user.Id</td>
+                <td>@user.Username</td>
+                <td>@user.Password</td>
+            </tr>
+        </tbody>
+    </table>
+}
+else
+{
+    <p class="text-muted text-center mt-4">No user data found.</p>
+}
